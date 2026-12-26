@@ -1,0 +1,73 @@
+rules_version = '2';
+
+// Who can do what:
+//  - A logged-in customer can create a request and read only their own requests.
+//  - The owner (a document owners/<uid>, added by hand in the Firebase console) can read and manage everything.
+//  - Everyone else gets nothing.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner() {
+      return signedIn() && exists(/databases/$(db)/documents/owners/$(request.auth.uid));
+    }
+    function text(v, min, max) {
+      return v is string && v.size() >= min && v.size() <= max;
+    }
+    // If the person logged in by OTP, the request must carry that same number.
+    function phoneIsTheirs(phone) {
+      return !('phone_number' in request.auth.token) || request.auth.token.phone_number == '+91' + phone;
+    }
+
+    match /owners/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      // No write rule: owners can only be added in the Firebase console.
+    }
+
+    // One small document per customer, used only to slow down spam: one request a minute.
+    match /users/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['last', 'req'])
+        && request.resource.data.last == request.time
+        && text(request.resource.data.req, 1, 40)
+        && (resource == null || request.time > resource.data.last + duration.value(60, 's'));
+    }
+
+    match /requests/{id} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isOwner());
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'phone', 'addr', 'svc', 'note', 'status', 'at'])
+        && request.resource.data.keys().hasAll(['uid', 'name', 'phone', 'addr', 'svc', 'note', 'status', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && text(request.resource.data.name, 2, 60)
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^[6-9][0-9]{9}$')
+        && phoneIsTheirs(request.resource.data.phone)
+        && text(request.resource.data.addr, 5, 200)
+        && request.resource.data.svc in ['cctv', 'laptop', 'used', 'printer', 'power', 'acc']
+        && text(request.resource.data.note, 0, 140)
+        && request.resource.data.status == 'new'
+        && request.resource.data.at == request.time
+        // The spam document must be written together with this request, and point to it.
+        && getAfter(/databases/$(db)/documents/users/$(request.auth.uid)).data.req == id
+        && getAfter(/databases/$(db)/documents/users/$(request.auth.uid)).data.last == request.time;
+      allow update: if isOwner()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['new', 'work', 'done'];
+      allow delete: if isOwner();
+    }
+
+    // Customers and what they bought. Document id = 10-digit phone number. Owner only.
+    match /customers/{phone} {
+      allow read, delete: if isOwner();
+      allow create, update: if isOwner()
+        && phone.matches('^[0-9]{10}$')
+        && request.resource.data.keys().hasOnly(['name', 'addr', 'buys', 'updated'])
+        && text(request.resource.data.name, 1, 60)
+        && text(request.resource.data.addr, 0, 200)
+        && request.resource.data.buys is list;
+    }
+  }
+}

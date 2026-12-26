@@ -1,0 +1,8 @@
+node_modules
+dist
+.firebase
+.firebaserc.local
+*.log
+public/*.webp
+public/*.jpg
+*-service-account*.json
