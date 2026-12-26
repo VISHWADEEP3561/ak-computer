@@ -135,6 +135,7 @@ async function run(job, message) {
 const offline = () => T('No internet. Try again when you are online.', 'इंटरनेट नहीं है। नेट आने पर फिर कोशिश करें।') + ' ' + callUs();
 const loginError = c => c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request' ? ''
   : c === 'auth/popup-blocked' ? T('Your browser blocked the login window. Tap the button again.', 'ब्राउज़र ने लॉगिन विंडो रोक दी। बटन फिर दबाएँ।')
+  : c === 'auth/operation-not-allowed' ? `${T('Online booking is not open yet. Please call', 'ऑनलाइन बुकिंग अभी शुरू नहीं हुई है। कृपया कॉल करें')} ${tel()}`
   : c === 'auth/network-request-failed' ? offline() : T('Login did not work. Try again.', 'लॉगिन नहीं हुआ। फिर कोशिश करें।') + ' ' + callUs();
 const sendCode = () => run(async () => { S.sent = false; await db.sendOtp(S.phone, S.lang); S.sent = true; S.busy = false; form(true); },
   c => c === 'auth/network-request-failed' ? offline() : c === 'auth/invalid-phone-number' ? T('Check the mobile number.', 'मोबाइल नंबर जाँचें।')
