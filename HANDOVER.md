@@ -109,6 +109,7 @@ Abhi ek Google Group ka address laga hai, taaki kisi ka personal Gmail na dikhe.
 
 ### Bharosa aur suraksha
 
+- [ ] Live panel me ek baar ye dekhna: status badal kar page refresh karna, "Add a sale" se entry daalna, fir "Delete customer" se test entry hatana. Ye abhi sirf demo data pe test hua hai.
 - [ ] `npm run test:rules` ek baar chalana (Java chahiye). Rules live hain aur bina login wale ko rokte hain, par ye poora test abhi tak nahi chala.
 - [ ] Firebase App Check, taaki bots nakli booking na bhejein. Tab lagao jab spam aane lage.
 
