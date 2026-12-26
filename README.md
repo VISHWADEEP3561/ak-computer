@@ -1,70 +1,79 @@
 # A.K Computer & Enterprises, Maudaha
 
-Shop ki website: services, login, service booking, aur sirf owner ke liye panel (requests, customers, purani kharid).
+Website for a CCTV, laptop and computer shop in Maudaha, Uttar Pradesh.
 
-**Site live hai:** https://ak-computer-maudaha.web.app
+**Live site:** https://ak-computer-maudaha.web.app
 
-- Roz ke kaam (owner badalna, number badalna, deploy): [HANDOVER.md](HANDOVER.md)
-- Code samajhna: [CLAUDE.md](CLAUDE.md)
+![Owner panel on a phone, with sample data](docs/owner-panel-phone.png)
 
-Vite + Firebase (Hosting, Authentication, Firestore). Node.js 22 ya naya chahiye.
+## Features
 
-## Pehle try karo (bina Firebase)
+- Shop services, contact details, timings and location, in English and Hindi
+- Service booking with Google login
+- Private owner panel for requests, customers and past purchases
+- One-click data backup that opens in Excel
+- Designed for phones first, and works on laptops
+
+## Documentation
+
+| Guide | Read it to |
+|---|---|
+| [HANDOVER.md](HANDOVER.md) | Manage owners, change the phone number or timings, deploy, and see the roadmap |
+| [CLAUDE.md](CLAUDE.md) | Understand the code, the data and the project rules |
+
+## Built with
+
+Vite and Firebase (Hosting, Authentication and Firestore), on Firebase's free plan. Requires Node.js 22 or later.
+
+## Run it locally
+
+No Firebase account is needed. The demo uses sample data and saves nothing.
 
 ```
 npm install
 npm run demo
 ```
 
-- Customer: `http://localhost:5173`
-- Owner: `http://localhost:5173/?owner`
-- Demo me kuch save nahi hota. Demo OTP `123456` hai.
+- Customer view: `http://localhost:5173`
+- Owner view: `http://localhost:5173/?owner`
 
-## Naye Firebase project pe shuru se lagana
+If mobile OTP is switched on in `.env`, the demo code is `123456`.
 
-Ye ho chuka hai. Sirf tab chahiye jab project dobara banana pade. Naya project ID ho to `.firebaserc` me bhi badlo.
+## Deploy
 
-1. [Firebase console](https://console.firebase.google.com) me project banao. Project ID `ak-computer-maudaha` rakho; website ka address `https://PROJECT-ID.web.app` hoga. Doosri ID mile to `.env` me `VITE_SITE` badlo.
-2. **Authentication > Sign-in method:** Google ko enable karo.
-3. **Firestore Database > Create database:** location `asia-south1 (Mumbai)`, production mode.
-4. **Project settings > Your apps:** Web app (`</>`) banao aur "Firebase Hosting" pe tick karo. Koi key copy nahi karni.
-5. Terminal me:
+See [HANDOVER.md, section 7](HANDOVER.md#7-deploy). Pushing to GitHub does not update the live site.
+
+## Set up a new Firebase project
+
+This is already done for the live site. Follow these steps only if the project has to be created again. No payment card is needed.
+
+1. Create a project in the [Firebase console](https://console.firebase.google.com). The site address will be `https://PROJECT-ID.web.app`. If the project ID is not `ak-computer-maudaha`, update it in `.firebaserc` and in `VITE_SITE` in `.env`.
+2. In **Authentication > Sign-in method**, enable Google.
+3. In **Firestore Database**, create a database in `asia-south1 (Mumbai)` in production mode.
+4. In **Project settings > Your apps**, add a web app and tick **Firebase Hosting**. There are no keys to copy.
+5. Deploy from a terminal:
 
 ```
 npx firebase-tools@16 login
 npm run deploy
 ```
 
-## Owner ko panel dena
+6. Create the first owner. The `owners` collection does not exist in a new project, so choose **Start collection** in Firestore and name it `owners`. Then follow [HANDOVER.md, section 3](HANDOVER.md#3-give-someone-owner-access).
 
-1. Owner live site pe ek baar login kare.
-2. **Authentication > Users** me uska **User UID** copy karo.
-3. **Firestore** me collection `owners` banao, Document ID = wahi UID. Ek field daal do, jaise `name: Ashish`.
-4. Owner page refresh kare. Upar "Owner panel" button aa jayega.
+## Turn on mobile OTP login
 
-Sirf `owners` me jo hai wahi panel ka data padh sakta hai. Ye `firestore.rules` me lock hai.
+OTP login is built but switched off, and has not been tested with real SMS messages. It needs Firebase's Blaze plan and a billing account. Google does not bill the first 10 SMS messages each day, and the code in `functions/` stops sending after 10 in any 24 hours.
 
-## Shop ki details badalna
-
-`.env` kholo: phone, WhatsApp, timings. Fir `npm run deploy`.
-Photo badalni ho to `photos/` me nayi `owner.webp`, `shop.webp` ya `og.jpg` rakh do.
-
-## Mobile OTP chalu karna (baad me)
-
-SMS ke liye Firebase ka Blaze plan aur billing account chahiye. Google roz ke pehle 10 SMS ka paisa nahi leta. `functions/` ka code 24 ghante me 10 SMS ke baad OTP rok deta hai.
-
-1. Project ko **Blaze** pe upgrade karo aur ek budget alert lagao.
-2. **Authentication > Settings:** Identity Platform pe upgrade karo. **SMS region policy** me sirf India allow karo.
-3. **Authentication > Sign-in method:** Phone enable karo.
-4. `npm run deploy:otp` chalao. **Authentication > Settings > Blocking functions** me `smsLimit` dikhna chahiye. Na dikhe to aage mat badho.
-5. `.env` me `VITE_OTP=true` karo, fir `npm run deploy`.
-6. Owner OTP se login karega to uska UID naya hoga. Use bhi `owners` me daalo.
-
-## Backup
-
-Owner panel me "Download backup (Excel)" hai, Requests aur Customers dono me. Hafte me ek baar download kar lo.
+1. Upgrade the project to **Blaze** and set a budget alert.
+2. In **Authentication > Settings**, upgrade to Identity Platform. Under **SMS region policy**, allow India only.
+3. In **Authentication > Sign-in method**, enable Phone.
+4. Run `npm run deploy:otp`. Confirm that `smsLimit` appears under **Authentication > Settings > Blocking functions**. If it does not, stop here, because the daily limit is not active.
+5. Set `VITE_OTP=true` in `.env` and run `npm run deploy`.
+6. An owner who logs in by OTP gets a new User UID. Add that UID to `owners` as well.
 
 ## Tests
 
-- `npm test`: OTP limit
-- `npm run test:rules`: database ke rules, Google ke emulator pe (Java chahiye)
+| Command | What it checks |
+|---|---|
+| `npm test` | The daily OTP limit |
+| `npm run test:rules` | The database security rules, on Google's emulator (requires Java) |
