@@ -37,7 +37,7 @@ Live at https://ak-computer-maudaha.web.app. How-to steps for the shop side are 
 
 If you rename a field, change `db.js`, `db.demo.js` and `firestore.rules` together, and keep old records readable.
 
-Planned work, in order, is in `HANDOVER.md` under "Aage kya karna hai".
+Planned work, in order, is in `HANDOVER.md` under "Roadmap".
 
 ## Commands
 
@@ -49,7 +49,7 @@ npm test            # OTP limit
 npm run test:rules  # security rules on Google's emulator, needs Java
 ```
 
-Deploy steps are in `HANDOVER.md`, section 5. A push to GitHub does not deploy.
+Deploy steps are in `HANDOVER.md`, section 7. A push to GitHub does not deploy.
 
 ## Things that look odd but are deliberate
 

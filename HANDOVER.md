@@ -1,68 +1,93 @@
-# Handover: aage kaam kaise karna hai
+# Handover Guide
 
-Site: https://ak-computer-maudaha.web.app
-Firebase project: `ak-computer-maudaha` (free Spark plan, database Mumbai me)
-Aakhri update: 26 December 2026
+How to run, change and extend the A.K Computer & Enterprises website.
 
-Ye repo public hai. Isme kisi ka Gmail, User UID, password ya customer ka data kabhi mat daalna.
+| | |
+|---|---|
+| Live site | https://ak-computer-maudaha.web.app |
+| Firebase project | `ak-computer-maudaha` (free Spark plan, database in Mumbai) |
+| Code | https://github.com/VISHWADEEP3561/ak-computer |
+| Last updated | 26 December 2026 |
 
-## Kaun kya kar sakta hai
+> **This repository is public.** Never commit a personal email address, a User UID, a password or any customer data.
 
-| Jagah | Kisliye | Kaun |
+## Contents
+
+1. [Access](#1-access)
+2. [The owner panel](#2-the-owner-panel)
+3. [Give someone owner access](#3-give-someone-owner-access)
+4. [Remove owner access](#4-remove-owner-access)
+5. [Change the phone number, WhatsApp number or timings](#5-change-the-phone-number-whatsapp-number-or-timings)
+6. [Change photos or text](#6-change-photos-or-text)
+7. [Deploy](#7-deploy)
+8. [Change the support email on the login screen](#8-change-the-support-email-on-the-login-screen)
+9. [Monthly checks](#9-monthly-checks)
+10. [Roadmap](#10-roadmap)
+11. [Troubleshooting](#11-troubleshooting)
+
+## 1. Access
+
+| Where | Used for | Who has access |
 |---|---|---|
-| Firebase console | database, login, owner access | jis Google account se project bana |
-| GitHub repo | code badalna | `VISHWADEEP3561` |
-| Site ka Owner panel | bookings aur customers | `owners` list wale log |
+| Firebase console | Database, login settings, owner access | The Google account that created the project |
+| GitHub repository | Code changes | `VISHWADEEP3561` |
+| Owner panel on the site | Bookings and customers | Accounts listed in the `owners` collection |
 
-Teeno alag hain. GitHub disconnect karne se site ya panel band nahi hota.
+These three are independent. Disconnecting GitHub does not affect the live site or the owner panel.
 
-## Owner panel kaisa dikhta hai
+## 2. The owner panel
 
-26 December 2026 ko live site pe panel khol kar dekha gaya: asli login hua aur asli booking dikhi. Neeche ki photos demo data ki hain, kyunki ye repo public hai.
+The panel was opened on the live site on 26 December 2026 with a real login, and it listed a real booking. The pictures below use sample data because this repository is public.
 
-![Owner panel laptop pe](docs/owner-panel-laptop.png)
+![Owner panel on a laptop](docs/owner-panel-laptop.png)
 
-![Owner panel phone pe: Requests aur Customers](docs/owner-panel-phone.png)
+![Owner panel on a phone, showing Requests and Customers](docs/owner-panel-phone.png)
 
-- **Requests:** nayi booking, Call button, aur status (New, In progress, Done). Upar ke dabbe dabane se list filter hoti hai.
-- **Customers:** kisne kya aur kab kharida. **Add a sale** se purane customer bhi daal sakte ho.
-- **Past customer / New customer:** number se apne aap pata chalta hai.
-- **Test booking hatana:** Customers me us naam ke neeche **Delete customer** do baar dabao. Uski saari bookings bhi hat jaati hain.
+- **Requests** lists bookings with a Call button and a status: New, In progress or Done. Select a status box at the top to filter the list.
+- **Customers** shows who bought what, and when. Use **Add a sale** to record a purchase, including past ones.
+- **Past customer** and **New customer** labels are set automatically by matching the phone number.
+- **To delete a test booking**, open Customers and select **Delete customer** twice under that name. This also deletes all of that person's bookings.
 
-## 1. Kisi Gmail ko owner banana
+## 3. Give someone owner access
 
-1. Wo insaan site pe **Login > Continue with Google** se ek baar login kare.
-2. [Authentication > Users](https://console.firebase.google.com/project/ak-computer-maudaha/authentication/users) kholo. Uske email ki line me **User UID** copy karo.
-3. [Firestore > Data](https://console.firebase.google.com/project/ak-computer-maudaha/firestore) me collection `owners` kholo, **Add document** dabao.
-4. **Document ID** = wahi UID. Field `name`, type string, value uska naam. Save.
-5. Wo page refresh kare. Upar **Owner panel** button aa jayega.
+1. Ask the person to log in once on the site with **Login > Continue with Google**.
+2. Open [Authentication > Users](https://console.firebase.google.com/project/ak-computer-maudaha/authentication/users), find their email address and copy the **User UID**.
+3. Open [Firestore > Data](https://console.firebase.google.com/project/ak-computer-maudaha/firestore), select the `owners` collection and choose **Add document**.
+4. Set **Document ID** to the UID. Add a field called `name`, type string, with the person's name. Save.
+5. Ask them to refresh the site. An **Owner panel** button appears at the top.
 
-Owner saare customers ka naam, number, address dekh sakta hai aur delete bhi kar sakta hai. Sirf bharose wale ko do.
+An owner can see every customer's name, phone number and address, and can delete records. Give access only to people you trust.
 
-## 2. Owner access hatana
+## 4. Remove owner access
 
-`owners` me uska document delete karo. Customers aur bookings ka data waise hi rahega.
-Pehle naye owner ka panel khol kar dekh lo, tab purane ko hatao.
+Delete that person's document from the `owners` collection. Customer and booking data is not affected.
 
-## 3. Phone, WhatsApp, timings badalna
+When replacing an owner, confirm that the new owner can open the panel before you remove the old one.
 
-1. `.env` file me badlo. `VITE_PHONE` (sirf 10 digit) aur `VITE_PHONE_TEXT` (dikhne wala) dono badalne hain.
-2. Timings me teen line hain: `VITE_HOURS_EN`, `VITE_HOURS_HI`, `VITE_HOURS_CODE`.
-3. Deploy karo (section 5).
+## 5. Change the phone number, WhatsApp number or timings
 
-Address `index.html` me hai: ek jagah page pe (English aur Hindi), ek jagah Google search ke liye (`streetAddress`).
+1. Edit the `.env` file:
+   - Main phone: `VITE_PHONE` (10 digits only) and `VITE_PHONE_TEXT` (as displayed). Change both.
+   - Second phone: `VITE_PHONE2` and `VITE_PHONE2_TEXT`. Change both.
+   - WhatsApp: `VITE_WHATSAPP` (10 digits only).
+   - Timings: `VITE_HOURS_EN`, `VITE_HOURS_HI` and `VITE_HOURS_CODE` (used by Google Search). Change all three.
+2. Deploy the site (section 7).
 
-## 4. Photo ya likha hua badalna
+The address is in `index.html` in two places: the visible address, in English and Hindi, and `streetAddress`, which Google Search reads.
 
-- Photo: `photos/` me `owner.webp`, `shop.webp`, `og.jpg` (WhatsApp preview) isi naam se badlo.
-- Services ke naam aur details: `src/main.js` me `services` list. Har line me English aur Hindi dono hain.
-- Baaki page: `index.html`. Hindi `data-hi="..."` me hoti hai.
+## 6. Change photos or text
 
-## 5. Live karna (deploy)
+- **Photos:** replace the file in `photos/` and keep the same name: `owner.webp`, `shop.webp` or `og.jpg` (the preview shown when the link is shared).
+- **Services:** edit the `services` list in `src/main.js`. Each line holds the English and Hindi text.
+- **All other text:** edit `index.html`. The Hindi version is in the `data-hi="..."` attribute.
 
-GitHub pe push karne se site apne aap update **nahi** hoti. Deploy alag se karna hai.
+Deploy the site afterwards (section 7).
 
-Sabse aasan, bina kuch install kiye: [Cloud Shell](https://shell.cloud.google.com/?project=ak-computer-maudaha&show=terminal) kholo (project wale Google account se) aur ye chalao:
+## 7. Deploy
+
+Pushing to GitHub does **not** update the live site. Deploying is a separate step.
+
+The simplest way needs no installation. Open [Cloud Shell](https://shell.cloud.google.com/?project=ak-computer-maudaha&show=terminal) with the Google account that owns the project, and run:
 
 ```
 cd ~ && ([ -d ak-computer ] || git clone https://github.com/VISHWADEEP3561/ak-computer)
@@ -70,61 +95,61 @@ cd ak-computer && git pull && npm ci && npm run build
 firebase deploy --only hosting,firestore --project ak-computer-maudaha
 ```
 
-Galti ho jaye to Firebase console > Hosting me purane version pe **Rollback** kar sakte ho.
+To undo a bad release, open Hosting in the Firebase console and choose **Rollback** on an earlier version. This restores the site files only, not the database rules or data.
 
-## 6. Login screen ka support email badalna
+## 8. Change the support email on the login screen
 
-Abhi ek Google Group ka address laga hai, taaki kisi ka personal Gmail na dikhe.
+Google shows a support email on its login screen. It is currently a Google Group address, so that no personal address is visible.
 
-1. Firebase console > Project settings > Users and permissions me shop ka Gmail jodo (Owner role).
-2. Shop ke Gmail se console me login karo.
-3. Project settings > General > **Support email** me shop ka Gmail chuno.
+1. In the Firebase console, open Project settings > Users and permissions and add the shop's Gmail account with the **Owner** role.
+2. Log in to the console with the shop's account.
+3. Open Project settings > General and select the shop's address under **Support email**.
 
-## 7. Mahine me ek baar
+## 9. Monthly checks
 
-- Owner panel > **Download backup (Excel)**, Requests aur Customers dono. Free plan me automatic backup nahi hota.
-- Site pe ek baar login karke dekho ki booking ja rahi hai.
-- Google ka koi "unused OAuth client" mail aaye to ignore mat karo. 6 mahine tak kisi ne login nahi kiya to Google login ki setting delete kar sakta hai.
+- **Back up the data.** In the owner panel, use **Download backup (Excel)** on both the Requests and Customers tabs. The free plan has no automatic backups.
+- **Test a booking.** Log in, send a request and confirm that it appears in the panel.
+- **Watch for emails from Google about unused OAuth clients.** If nobody logs in for six months, Google may delete the login configuration.
 
-## Aage kya karna hai
+## 10. Roadmap
 
-### Pehle ye (zaroori)
+### Priority
 
-- [ ] **Ashish ji ko owner banana.** Section 1.
-- [ ] **Nayi booking ka email alert.** Abhi panel band ho to booking ka pata nahi chalta. Free tareeka Google Apps Script hai, abhi bana nahi hai:
-  - Script project wale Google account me chalegi, har 5-10 minute me.
-  - Wo Firestore me `requests` dekhegi. Pichhli baar ke baad koi nayi aayi to owner ko mail karegi (naam, number, service, address).
-  - Aakhri dekhi hui booking ka time script ki Properties me rakhna, taaki ek booking ka mail do baar na jaye.
-  - Owner ka email script me rakhna, is public repo me nahi.
-- [ ] **Shop ka Gmail Firebase project me jodna.** Abhi sab kuch ek hi Google account pe tika hai. Wo account band hua to site bhi haath se jayegi. Project settings > Users and permissions > Add member, role **Owner**. Fir support email bhi badal do (section 6).
-- [ ] **Google Maps listing aur Insta bio me site ka link.** Free hai, customers yahin se aayenge. Listing me number aur timings bhi site jaise hi rakho.
+- [ ] **Give Ashish Gupta owner access.** See section 3.
+- [ ] **Email alert for new bookings.** At present, the owner learns of a booking only while the panel is open. This can be done at no cost with Google Apps Script. Not built yet. Suggested design:
+  - Run the script every 5 to 10 minutes under the Google account that owns the project.
+  - Read `requests` from Firestore and email the owner about anything new, with the name, phone number, service and address.
+  - Store the time of the last booking processed in the script's properties, so that no alert is sent twice.
+  - Keep the owner's email address in the script, not in this repository.
+- [ ] **Add the shop's Gmail account to the Firebase project.** Everything currently depends on one Google account. If that account is lost, so is control of the site. Follow section 8, which also changes the support email.
+- [ ] **Link the site from Google Maps and Instagram.** Both are free and are where customers already look. Keep the phone number and timings the same everywhere.
 
-### Fir ye (site behtar banegi)
+### Improvements
 
-- [ ] **Asli products.** 8-10 second-hand laptops: photo, model, RAM/SSD, price, aur "bik gaya" ka nishan. Pehle tay karo ki list owner panel se badlegi ya code se.
-- [ ] **Address me madad.** Test booking me address sirf "Maudaha" likha gaya tha, itne se ghar nahi milega. Form me "mohalla aur paas ki pehchaan" likhne ko bolna chahiye.
-- [ ] **Panel me WhatsApp button.** Call ke saath, taaki owner seedha message kar sake.
-- [ ] **"Done" karte hi bikri jodna.** Abhi "Add a sale" alag se bharna padta hai.
-- [ ] **Customer ke asli Google reviews.** Sirf asli, unki ijazat se. Apne mann se kabhi nahi.
+- [ ] **Ask for a fuller address.** A test booking contained only "Maudaha", which is not enough to find a home. The form should ask for the mohalla and a nearby landmark.
+- [ ] **WhatsApp button in the panel.** Place it beside Call, so the owner can message a customer directly.
+- [ ] **Record a sale when a request is marked Done.** At present, **Add a sale** has to be filled in separately.
+- [ ] **Real product listings.** Start with 8 to 10 second-hand laptops, each with a photo, model, RAM, storage, price and a "Sold" label. First decide whether the list will be managed from the owner panel or in the code.
+- [ ] **Genuine Google reviews.** Publish only real reviews, with the customer's permission.
 
-### Bharosa aur suraksha
+### Reliability and security
 
-- [ ] Live panel me ek baar ye dekhna: status badal kar page refresh karna, "Add a sale" se entry daalna, fir "Delete customer" se test entry hatana. Ye abhi sirf demo data pe test hua hai.
-- [ ] `npm run test:rules` ek baar chalana (Java chahiye). Rules live hain aur bina login wale ko rokte hain, par ye poora test abhi tak nahi chala.
-- [ ] Firebase App Check, taaki bots nakli booking na bhejein. Tab lagao jab spam aane lage.
+- [ ] **Check the remaining panel actions on the live site.** Change a status and refresh the page, add a sale, then delete the test customer. These have been tested only with sample data.
+- [ ] **Run `npm run test:rules` once** (requires Java). The database rules are live and block visitors who are not logged in, but this full test has not been run.
+- [ ] **Firebase App Check.** Turn it on if automated or fake bookings start to appear.
 
-### Paisa lagega, jaldi nahi hai
+### Paid options
 
-- [ ] Mobile OTP. Code ready hai par band hai, aur asli SMS ke saath test nahi hua. Steps `README.md` me.
-- [ ] Apna domain (jaise shop ke naam ka `.in`). Har saal ka kharcha hai.
+- [ ] **Login by mobile OTP.** The code is ready but switched off, and has not been tested with real SMS messages. It needs a billing account. See `README.md`.
+- [ ] **Custom domain**, such as a `.in` address. This has a yearly cost.
 
-## Kuch kharab ho to
+## 11. Troubleshooting
 
-| Dikkat | Pehle ye dekho |
+| Problem | What to check |
 |---|---|
-| Login nahi khulta | Authentication > Sign-in method me Google "Enabled" hai? |
-| "Online booking is not open yet" | Google login band hai, wahi se on karo |
-| Instagram ke andar login nahi | Normal hai, site khud "Open in Chrome" dikhati hai |
-| Owner panel button nahi | `owners` me Document ID bilkul UID jaisa hai? |
-| Doosri booking turant nahi jaati | Spam rokne ke liye 1 minute ka gap hai |
-| Purani site dikh rahi | Deploy kiya? Fir page refresh karo |
+| Login does not open | In Authentication > Sign-in method, is Google set to Enabled? |
+| "Online booking is not open yet" appears | Google login is switched off. Enable it on the same page. |
+| Login does not work inside Instagram | Expected. Google blocks this, and the site offers **Open in Chrome** or asks the visitor to use their browser. |
+| The Owner panel button is missing | Does the Document ID in `owners` match the UID exactly? |
+| A second booking is refused | Each account can send one request a minute, to limit spam. |
+| The site shows old content | Confirm that the change was deployed, then refresh the page. |
