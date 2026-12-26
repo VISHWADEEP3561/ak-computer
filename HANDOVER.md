@@ -16,6 +16,19 @@ Ye repo public hai. Isme kisi ka Gmail, User UID, password ya customer ka data k
 
 Teeno alag hain. GitHub disconnect karne se site ya panel band nahi hota.
 
+## Owner panel kaisa dikhta hai
+
+26 December 2026 ko live site pe panel khol kar dekha gaya: asli login hua aur asli booking dikhi. Neeche ki photos demo data ki hain, kyunki ye repo public hai.
+
+![Owner panel laptop pe](docs/owner-panel-laptop.png)
+
+![Owner panel phone pe: Requests aur Customers](docs/owner-panel-phone.png)
+
+- **Requests:** nayi booking, Call button, aur status (New, In progress, Done). Upar ke dabbe dabane se list filter hoti hai.
+- **Customers:** kisne kya aur kab kharida. **Add a sale** se purane customer bhi daal sakte ho.
+- **Past customer / New customer:** number se apne aap pata chalta hai.
+- **Test booking hatana:** Customers me us naam ke neeche **Delete customer** do baar dabao. Uski saari bookings bhi hat jaati hain.
+
 ## 1. Kisi Gmail ko owner banana
 
 1. Wo insaan site pe **Login > Continue with Google** se ek baar login kare.
@@ -73,13 +86,36 @@ Abhi ek Google Group ka address laga hai, taaki kisi ka personal Gmail na dikhe.
 - Site pe ek baar login karke dekho ki booking ja rahi hai.
 - Google ka koi "unused OAuth client" mail aaye to ignore mat karo. 6 mahine tak kisi ne login nahi kiya to Google login ki setting delete kar sakta hai.
 
-## Kya baaki hai
+## Aage kya karna hai
 
-- [ ] Ashish ji ko owner banana (section 1)
-- [ ] Nayi booking ka alert. Abhi sirf tab awaaz aati hai jab Owner panel khula ho.
-- [ ] `npm run test:rules` ek baar chalana (Java chahiye). Database ke rules live hain aur bina login wale ko rokte hain, par ye poora test abhi tak nahi chala.
-- [ ] Mobile OTP. Code ready hai par band hai aur asli SMS ke saath test nahi hua. Card/billing chahiye. Steps `README.md` me.
-- [ ] Shop ka email support email banana (section 6)
+### Pehle ye (zaroori)
+
+- [ ] **Ashish ji ko owner banana.** Section 1.
+- [ ] **Nayi booking ka email alert.** Abhi panel band ho to booking ka pata nahi chalta. Free tareeka Google Apps Script hai, abhi bana nahi hai:
+  - Script project wale Google account me chalegi, har 5-10 minute me.
+  - Wo Firestore me `requests` dekhegi. Pichhli baar ke baad koi nayi aayi to owner ko mail karegi (naam, number, service, address).
+  - Aakhri dekhi hui booking ka time script ki Properties me rakhna, taaki ek booking ka mail do baar na jaye.
+  - Owner ka email script me rakhna, is public repo me nahi.
+- [ ] **Shop ka Gmail Firebase project me jodna.** Abhi sab kuch ek hi Google account pe tika hai. Wo account band hua to site bhi haath se jayegi. Project settings > Users and permissions > Add member, role **Owner**. Fir support email bhi badal do (section 6).
+- [ ] **Google Maps listing aur Insta bio me site ka link.** Free hai, customers yahin se aayenge. Listing me number aur timings bhi site jaise hi rakho.
+
+### Fir ye (site behtar banegi)
+
+- [ ] **Asli products.** 8-10 second-hand laptops: photo, model, RAM/SSD, price, aur "bik gaya" ka nishan. Pehle tay karo ki list owner panel se badlegi ya code se.
+- [ ] **Address me madad.** Test booking me address sirf "Maudaha" likha gaya tha, itne se ghar nahi milega. Form me "mohalla aur paas ki pehchaan" likhne ko bolna chahiye.
+- [ ] **Panel me WhatsApp button.** Call ke saath, taaki owner seedha message kar sake.
+- [ ] **"Done" karte hi bikri jodna.** Abhi "Add a sale" alag se bharna padta hai.
+- [ ] **Customer ke asli Google reviews.** Sirf asli, unki ijazat se. Apne mann se kabhi nahi.
+
+### Bharosa aur suraksha
+
+- [ ] `npm run test:rules` ek baar chalana (Java chahiye). Rules live hain aur bina login wale ko rokte hain, par ye poora test abhi tak nahi chala.
+- [ ] Firebase App Check, taaki bots nakli booking na bhejein. Tab lagao jab spam aane lage.
+
+### Paisa lagega, jaldi nahi hai
+
+- [ ] Mobile OTP. Code ready hai par band hai, aur asli SMS ke saath test nahi hua. Steps `README.md` me.
+- [ ] Apna domain (jaise shop ke naam ka `.in`). Har saal ka kharcha hai.
 
 ## Kuch kharab ho to
 

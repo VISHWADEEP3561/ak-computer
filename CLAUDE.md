@@ -25,6 +25,7 @@ Live at https://ak-computer-maudaha.web.app. How-to steps for the shop side are 
 | `src/style.css`, `src/art.js` | Styles; drawings on the service tiles |
 | `firestore.rules` | Who can read and write what |
 | `functions/` | Stops OTP SMS after 10 in 24 hours. Not deployed |
+| `docs/` | Owner panel pictures for the guide, made with demo data |
 | `photos/` | Source photos; `scripts/photos.mjs` copies them to `public/` at build |
 
 ## Data (Firestore)
@@ -35,6 +36,8 @@ Live at https://ak-computer-maudaha.web.app. How-to steps for the shop side are 
 - `users/{uid}`: `last, req`. Written in the same batch as a request; the rules use it to allow one request a minute.
 
 If you rename a field, change `db.js`, `db.demo.js` and `firestore.rules` together, and keep old records readable.
+
+Planned work, in order, is in `HANDOVER.md` under "Aage kya karna hai".
 
 ## Commands
 
@@ -58,5 +61,6 @@ Deploy steps are in `HANDOVER.md`, section 5. A push to GitHub does not deploy.
 
 ## Not verified yet (26 December 2026)
 
-- `npm run test:rules` has never been run. Live checks showed that visitors without a login are refused, and one real Google login and booking worked.
+- `npm run test:rules` has never been run. Live checks showed that visitors without a login are refused, one real Google login and booking worked, and the owner panel opened and listed that booking.
+- Changing a status, saving a sale, deleting and the backup download were tested with demo data only.
 - OTP login and `functions/` have not been tried with real SMS.
