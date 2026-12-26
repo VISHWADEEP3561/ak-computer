@@ -2,6 +2,11 @@
 
 Shop ki website: services, login, service booking, aur sirf owner ke liye panel (requests, customers, purani kharid).
 
+**Site live hai:** https://ak-computer-maudaha.web.app
+
+- Roz ke kaam (owner badalna, number badalna, deploy): [HANDOVER.md](HANDOVER.md)
+- Code samajhna: [CLAUDE.md](CLAUDE.md)
+
 Vite + Firebase (Hosting, Authentication, Firestore). Node.js 22 ya naya chahiye.
 
 ## Pehle try karo (bina Firebase)
@@ -15,7 +20,9 @@ npm run demo
 - Owner: `http://localhost:5173/?owner`
 - Demo me kuch save nahi hota. Demo OTP `123456` hai.
 
-## Live karna (free, card nahi chahiye)
+## Naye Firebase project pe shuru se lagana
+
+Ye ho chuka hai. Sirf tab chahiye jab project dobara banana pade. Naya project ID ho to `.firebaserc` me bhi badlo.
 
 1. [Firebase console](https://console.firebase.google.com) me project banao. Project ID `ak-computer-maudaha` rakho; website ka address `https://PROJECT-ID.web.app` hoga. Doosri ID mile to `.env` me `VITE_SITE` badlo.
 2. **Authentication > Sign-in method:** Google ko enable karo.
@@ -25,7 +32,6 @@ npm run demo
 
 ```
 npx firebase-tools@16 login
-npx firebase-tools@16 use --add
 npm run deploy
 ```
 
